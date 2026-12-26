@@ -1,0 +1,3 @@
+package com.shopsphere.product.service;
+import com.shopsphere.product.dto.request.ProductAttributeRequestDto;import com.shopsphere.product.dto.response.ProductAttributeResponseDto;import com.shopsphere.product.util.ApiResponse;import java.util.List;
+public interface ProductAttributeService {ApiResponse<ProductAttributeResponseDto> create(ProductAttributeRequestDto r);ApiResponse<ProductAttributeResponseDto> update(String uuid,ProductAttributeRequestDto r);ApiResponse<ProductAttributeResponseDto> get(String uuid);ApiResponse<List<ProductAttributeResponseDto>> list(boolean activeOnly);ApiResponse<ProductAttributeResponseDto> changeStatus(String uuid,boolean active);ApiResponse<Void> delete(String uuid);}

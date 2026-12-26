@@ -1,0 +1,8 @@
+package com.shopsphere.product.enums;
+
+public enum ReviewStatus {
+    PENDING,
+    APPROVED,
+    REJECTED,
+    HIDDEN
+}

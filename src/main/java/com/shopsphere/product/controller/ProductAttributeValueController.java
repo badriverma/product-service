@@ -1,0 +1,9 @@
+package com.shopsphere.product.controller;import com.shopsphere.product.dto.request.ProductAttributeValueRequestDto;import com.shopsphere.product.dto.response.ProductAttributeValueResponseDto;import com.shopsphere.product.service.ProductAttributeValueService;import com.shopsphere.product.util.ApiResponse;import jakarta.validation.Valid;import lombok.RequiredArgsConstructor;import org.springframework.web.bind.annotation.*;import java.util.List;
+@RestController @RequestMapping("/api/v1") @RequiredArgsConstructor public class ProductAttributeValueController {private final ProductAttributeValueService service;
+ @PostMapping("/products/{uuid}/attribute-values") public ApiResponse<ProductAttributeValueResponseDto> addProduct(@PathVariable String uuid,@Valid @RequestBody ProductAttributeValueRequestDto r){return service.addProductValue(uuid,r);}
+ @PostMapping("/variants/{uuid}/attribute-values") public ApiResponse<ProductAttributeValueResponseDto> addVariant(@PathVariable String uuid,@Valid @RequestBody ProductAttributeValueRequestDto r){return service.addVariantValue(uuid,r);}
+ @GetMapping("/attribute-values/{id}") public ApiResponse<ProductAttributeValueResponseDto> get(@PathVariable Long id){return service.get(id);}
+ @PutMapping("/attribute-values/{id}") public ApiResponse<ProductAttributeValueResponseDto> update(@PathVariable Long id,@Valid @RequestBody ProductAttributeValueRequestDto r){return service.update(id,r);}
+ @GetMapping("/products/{uuid}/attribute-values") public ApiResponse<List<ProductAttributeValueResponseDto>> productValues(@PathVariable String uuid){return service.getProductValues(uuid);}
+ @GetMapping("/variants/{uuid}/attribute-values") public ApiResponse<List<ProductAttributeValueResponseDto>> variantValues(@PathVariable String uuid){return service.getVariantValues(uuid);}
+ @DeleteMapping("/attribute-values/{id}") public ApiResponse<Void> delete(@PathVariable Long id){return service.delete(id);}}
